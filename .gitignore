@@ -1,0 +1,85 @@
+# See http://help.github.com/ignore-files/ for more about ignoring files.
+
+# Compiled output
+/mfe1/dist
+/mfe1/tmp
+/mfe1/out-tsc
+/mfe1/bazel-out
+
+# Node
+/mfe1/node_modules
+/mfe1/npm-debug.log
+/mfe1/yarn-error.log
+
+# IDEs and editors
+/mfe1/.idea/
+/mfe1/.project
+/mfe1/.classpath
+/mfe1/.c9/
+/mfe1/*.launch
+/mfe1/.settings/
+/mfe1/*.sublime-workspace
+
+# Visual Studio Code
+/mfe1/.vscode/*
+/mfe1/!.vscode/settings.json
+/mfe1/!.vscode/tasks.json
+/mfe1/!.vscode/launch.json
+/mfe1/!.vscode/extensions.json
+/mfe1/.history/*
+
+# Miscellaneous
+/mfe1/.angular/cache
+/mfe1/.sass-cache/
+/mfe1/connect.lock
+/mfe1/coverage
+/mfe1/libpeerconnection.log
+/mfe1/testem.log
+/mfe1/typings
+
+# System files
+/mfe1/.DS_Store
+/mfe1/Thumbs.db
+
+# See http://help.github.com/ignore-files/ for more about ignoring files.
+
+# Compiled output
+/shell/dist
+/shell/tmp
+/shell/out-tsc
+/shell/bazel-out
+
+# Node
+/shell/node_modules
+/shell/npm-debug.log
+/shell/yarn-error.log
+
+# IDEs and editors
+/shell/.idea/
+/shell/.project
+/shell/.classpath
+/shell/.c9/
+/shell/*.launch
+/shell/.settings/
+/shell/*.sublime-workspace
+
+# Visual Studio Code
+/shell/.vscode/*
+/shell/!.vscode/settings.json
+/shell/!.vscode/tasks.json
+/shell/!.vscode/launch.json
+/shell/!.vscode/extensions.json
+/shell/.history/*
+
+# Miscellaneous
+/shell/.angular/cache
+/shell/.sass-cache/
+/shell/connect.lock
+/shell/coverage
+/shell/libpeerconnection.log
+/shell/testem.log
+/shell/typings
+
+# System files
+/shell/.DS_Store
+/shell/Thumbs.db

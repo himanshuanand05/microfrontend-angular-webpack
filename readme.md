@@ -1,0 +1,111 @@
+#🔹 1. What is a Micro-Frontend?
+
+Think of it like microservices, but for UI:
+
+Each feature (Auth, Dashboard, Payments) = independent app
+
+Deployed independently
+
+Can use different frameworks (Angular, React, etc.)
+
+Composed at runtime into a single shell
+
+
+#🔹 2. What is Module Federation?
+
+Module Federation is a feature introduced in Webpack 5.
+
+It enables:
+
+👉 Runtime code sharing between independent builds
+
+Instead of bundling everything at build time:
+
+Apps expose modules
+
+Other apps dynamically load them at runtime
+
+🔸 Key Concepts
+1. Host (Shell App)
+
+Main container
+
+Loads remote modules
+
+2. Remote (Micro Frontend)
+
+Exposes components/modules
+
+3. Shared Dependencies
+
+Avoid duplicate bundles (e.g., Angular, React)
+
+
+🔹 3. How Federation Works (Runtime Flow)
+
+Host loads remoteEntry.js
+
+Remote registers exposed modules
+
+Host dynamically imports module
+
+🔹 4. Setup Example (Angular + Webpack Federation)
+
+Angular uses a wrapper around Webpack federation via:
+👉 @angular-architects/module-federation
+
+Step 1: Create Apps
+ng new shell
+ng new mfe1
+Step 2: Add Module Federation
+ng add @angular-architects/module-federation --project shell --type host
+ng add @angular-architects/module-federation --project mfe1 --type remote
+Step 3: Configure Remote (mfe1)
+
+webpack.config.js
+
+module.exports = {
+  name: 'mfe1',
+  filename: 'remoteEntry.js',
+  exposes: {
+    './Module': './src/app/remote-entry/entry.module.ts',
+  },
+  shared: {
+    '@angular/core': { singleton: true },
+    '@angular/common': { singleton: true },
+  }
+};
+Step 4: Configure Host (shell)
+module.exports = {
+  remotes: {
+    mfe1: 'mfe1@http://localhost:4201/remoteEntry.js',
+  },
+};
+Step 5: Lazy Load Remote Module
+const routes: Routes = [
+  {
+    path: 'mfe1',
+    loadChildren: () =>
+      loadRemoteModule({
+        remoteEntry: 'http://localhost:4201/remoteEntry.js',
+        remoteName: 'mfe1',
+        exposedModule: './Module',
+      }).then(m => m.RemoteEntryModule),
+  },
+];
+🔹 5. Advanced Concepts (Important for Leads)
+✅ Shared Dependency Strategy
+shared: {
+  '@angular/core': {
+    singleton: true,
+    strictVersion: true,
+    requiredVersion: 'auto',
+  }
+}
+
+👉 Prevents:
+
+Multiple Angular instances
+
+Runtime crashes
+
