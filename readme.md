@@ -10,7 +10,6 @@ Can use different frameworks (Angular, React, etc.)
 
 Composed at runtime into a single shell
 
-
 #🔹 2. What is Module Federation?
 
 Module Federation is a feature introduced in Webpack 5.
@@ -26,20 +25,20 @@ Apps expose modules
 Other apps dynamically load them at runtime
 
 🔸 Key Concepts
+
 1. Host (Shell App)
 
 Main container
 
 Loads remote modules
 
-2. Remote (Micro Frontend)
+1. Remote (Micro Frontend)
 
 Exposes components/modules
 
-3. Shared Dependencies
+1. Shared Dependencies
 
 Avoid duplicate bundles (e.g., Angular, React)
-
 
 🔹 3. How Federation Works (Runtime Flow)
 
@@ -48,6 +47,8 @@ Host loads remoteEntry.js
 Remote registers exposed modules
 
 Host dynamically imports module
+
+SKIP this I am using module fedration with esbuild instead
 
 🔹 4. Setup Example (Angular + Webpack Federation)
 
@@ -78,7 +79,7 @@ module.exports = {
 Step 4: Configure Host (shell)
 module.exports = {
   remotes: {
-    mfe1: 'mfe1@http://localhost:4201/remoteEntry.js',
+    mfe1: 'mfe1@[http://localhost:4201/remoteEntry.js](http://localhost:4201/remoteEntry.js)',
   },
 };
 Step 5: Lazy Load Remote Module
@@ -87,20 +88,32 @@ const routes: Routes = [
     path: 'mfe1',
     loadChildren: () =>
       loadRemoteModule({
-        remoteEntry: 'http://localhost:4201/remoteEntry.js',
+        remoteEntry: '[http://localhost:4201/remoteEntry.js](http://localhost:4201/remoteEntry.js)',
         remoteName: 'mfe1',
         exposedModule: './Module',
       }).then(m => m.RemoteEntryModule),
   },
 ];
-🔹 5. Advanced Concepts (Important for Leads)
-✅ Shared Dependency Strategy
-shared: {
-  '@angular/core': {
-    singleton: true,
-    strictVersion: true,
-    requiredVersion: 'auto',
-  }
+
+1. Steps to create:
+  1. ```
+    ng new shell
+    ng new mfe1 
+    ng add @angular-architects/module-federation --project shell --type host
+    ng add @angular-architects/module-federation --project mfe1 --type remote
+    ```
+  2. I got some errors as I am using angular 17, so I updated my builder and build the project again
+  `npm uninstall @angular-architects/native-federation
+  npm install @angular-architects/native-federation@17 --save-dev`
+
+🔹 5. Advanced Concepts (Important for Leads)  
+✅ Shared Dependency Strategy  
+shared: {  
+  '@angular/core': {  
+    singleton: true,  
+    strictVersion: true,  
+    requiredVersion: 'auto',  
+  }  
 }
 
 👉 Prevents:
@@ -108,4 +121,3 @@ shared: {
 Multiple Angular instances
 
 Runtime crashes
-
