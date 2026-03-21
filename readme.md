@@ -101,10 +101,54 @@ const routes: Routes = [
     ng new mfe1 
     ng add @angular-architects/module-federation --project shell --type host
     ng add @angular-architects/module-federation --project mfe1 --type remote
+    ng build mfe1
     ```
   2. I got some errors as I am using angular 17, so I updated my builder and build the project again
   `npm uninstall @angular-architects/native-federation
   npm install @angular-architects/native-federation@17 --save-dev`
+
+  3. Build failed again as I have shared all packages in federation.config.js so replaced shred with:
+  `
+  shared: {
+  '@angular/core': {
+    singleton: true,
+    strictVersion: true,
+    requiredVersion: 'auto',
+  },
+  '@angular/common': {
+    singleton: true,
+    strictVersion: true,
+    requiredVersion: 'auto',
+  },
+  '@angular/router': {
+    singleton: true,
+    strictVersion: true,
+    requiredVersion: 'auto',
+  },
+  'rxjs': {
+    singleton: true,
+    strictVersion: true,
+    requiredVersion: 'auto',
+  },
+}
+  `
+
+4. `ng serve mfe1 --port 4201`
+5. my build fails
+`
+
+`
+# I am unable to make it work, seems like angularv17 is not compatible with NativeFederation. If you have the answer please raise a PR.
+5. I have got an error on running as there was no route configued so I added in mfe1
+`{
+    path: '',
+    component: AppComponent,
+  },
+  `
+  and shell
+  `
+  
+  `
 
 🔹 5. Advanced Concepts (Important for Leads)  
 ✅ Shared Dependency Strategy  
